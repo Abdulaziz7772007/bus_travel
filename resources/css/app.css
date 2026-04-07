@@ -5,6 +5,15 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+.btn {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #1c19c1;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+}
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';

@@ -14,8 +14,11 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            HomeSeeder::class,
             BusSeeder::class,
             JourneySeeder::class,
+            ShowcaseSeeder::class,
+            ReytingSeeder::class,
             DiscoverSeeder::class
         ]);
         User::factory()->create([

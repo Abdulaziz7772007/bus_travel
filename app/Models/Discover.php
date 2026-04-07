@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Discover extends Model
 {
-    //
+    protected $fillable = ['icon','title','description'];
 }

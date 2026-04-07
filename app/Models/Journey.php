@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Journey extends Model
 {
-    //
+    protected $fillable = ['icon','title','subtitle','description'];
 }

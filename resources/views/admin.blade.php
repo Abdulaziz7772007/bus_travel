@@ -30,73 +30,105 @@
             <li><a href="#">BOOK TRIP</a></li>
         </ul>
         <div class="nav__btns">
-            <a href="/" class="nav-item nav-link" style="background-color: rgb(28, 25, 193); padding: 15px; border-radius:25px; color:aliceblue; font-size: 16px">Chiqish</a>
+            <a href="/" class="nav-item nav-link"
+                style="background-color: rgb(28, 25, 193); padding: 15px; border-radius:25px; color:aliceblue; font-size: 16px">Chiqish</a>
         </div>
     </nav>
 
     <header id="home">
         <div class="header__container">
-            <div class="header__content">
-                <p>BUS YOUR TREVEL JOURNEY</p>
-                <h1>Where Every Bus Ride Feels Magical!</h1>
-                <div class="header__btns">
-                    <button class="btn">Book A Trip Now</button>
-                    <a href="#">
-                        <span><i class="ri-play-circle-fill"></i></span>
-                    </a>
+
+            @foreach ($homes as $item)
+                <div id="view-home-{{ $item->id }}" style="display: flex; margin-left: 400px; gap: 200px; ">
+                    <div class="header__content">
+                        <h1>{{ $item->title }}</h1>
+                        <p>{{ $item->description }}</p>
+
+                        <button onclick="toggle('home', {{ $item->id }})" class="btn">
+                            Edit
+                        </button>
+                    </div>
+
+                    <div class="header__image">
+                        <img src="{{ asset('img/' . $item->photo) }}" alt="">
+                    </div>
                 </div>
-            </div>
-            <div class="header__image">
-                <img src="{{ asset('img/bus.png') }}" alt="header" />
-            </div>
+
+
+                <div id="edit-home-{{ $item->id }}" class="header__container" style="display:none;">
+                    <form action="{{ route('home.update', $item->id) }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        @method('PUT')
+
+                        <div
+                            style="width: 70%; height: 600px; text-align: center; justify-content: center;align-items: center; font-size: 40px; margin-left: 700px">
+                            <h3>Edit Home</h3>
+
+                            <input style="width: 400px; height: 40px; border-radius:50px; padding: 10px; border:none"
+                                type="text" name="title" value="{{ $item->title }}" placeholder="Title">
+
+                            <textarea name="description" placeholder="Description">{{ $item->description }}</textarea>
+
+                            <input type="file" name="photo">
+
+                            <div class="btn-group">
+                                <button type="submit" class="btn save">Save</button>
+                                <button type="button" onclick="toggle('home', {{ $item->id }})"
+                                    class="btn cancel">Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            @endforeach
+
         </div>
     </header>
 
     <section class="section__container destination__container" id="about">
         <h2 class="section__header">Popular Destination</h2>
-        <p class="section__description">
-            Discover the Most Loved Destination Around the Globe
-        </p>
+
         <div class="destination__grid">
-            <div class="destination__card">
-                <img src="{{ asset('img/card.jpg')}}" alt="destination" />
-                <div class="destination__card__details">
-                    <div>
-                        <h4>Sacred Calm at Badrinath Temple.</h4>
-                        <p>Badrinath, Uttarakhand, India</p>
+
+            @foreach ($buses as $item)
+                <div>
+
+
+                    <div id="view-bus-{{ $item->id }}">
+                        <img src="{{ asset('img/' . $item->image) }}" width="150">
+                        <h4>{{ $item->title }}</h4>
+                        <p>{{ $item->location }}</p>
+
+                        <button class="btn" style="margin-top: 25px; "
+                            onclick="toggle('bus', {{ $item->id }})">Edit</button>
                     </div>
-                    <div class="destination__ratings">
-                        <span><i class="ri-star-fill"></i></span>
-                        4.7
+
+
+                    <div id="edit-bus-{{ $item->id }}" style="display:none;">
+                        <form method="POST" enctype="multipart/form-data"
+                            action="{{ route('bus.update', $item->id) }}">
+                            @csrf
+                            @method('PUT')
+                            <div
+                                style="width: 70%; height: 600px; text-align: center; justify-content: center;align-items: center; font-size: 40px; ">
+                                <input style="width: 400px; height: 40px; border-radius:50px; padding: 10px;"
+                                    name="title" value="{{ $item->title }}">
+                                <input style="width: 400px; height: 40px; border-radius:50px; padding: 10px; "
+                                    name="location" value="{{ $item->location }}">
+                                <input style="width: 400px; height: 40px; border-radius:50px; padding: 10px; "
+                                    name="rating" value="{{ $item->rating }}">
+
+
+                                <button class="btn">Save</button>
+                                <button class="btn" style="background-color:brown" type="button"
+                                    onclick="toggle('bus', {{ $item->id }})">Cancel</button>
+                            </div>
+                        </form>
                     </div>
+
                 </div>
-            </div>
-            <div class="destination__card">
-                <img src="{{ asset('img/card2.jpg')}}" alt="destination" />
-                <div class="destination__card__details">
-                    <div>
-                        <h4>Divine Majesty at Jagannath Temple.</h4>
-                        <p>Puri, Odisha, India</p>
-                    </div>
-                    <div class="destination__ratings">
-                        <span><i class="ri-star-fill"></i></span>
-                        4.8
-                    </div>
-                </div>
-            </div>
-            <div class="destination__card">
-                <img src="{{asset('img/card3.webp')}}" alt="destination" />
-                <div class="destination__card__details">
-                    <div>
-                        <h4>Spiritual Serenity at Neem Karoli Temple.</h4>
-                        <p>Dehradun, India</p>
-                    </div>
-                    <div class="destination__ratings">
-                        <span><i class="ri-star-fill"></i></span>
-                        4.5
-                    </div>
-                </div>
-            </div>
+            @endforeach
+
+
         </div>
     </section>
 
@@ -106,99 +138,141 @@
             Effortless planning for Your Next Adventure
         </p>
         <div class="journey__grid">
-            <div class="journey__card">
-                <div class="journey__card__bg">
-                    <span><i class="ri-bookmark-3-line"></i></span>
-                    <h4>Seamless Booking Process</h4>
-                </div>
-                <div class="journey__card__content">
-                    <span><i class="ri-bookmark-3-line"></i></span>
-                    <h4>Seat Booking, one Click Away</h4>
-                    <p>
-                        From booking tickets to tracking your bus in real-time, everything
-                        is just a click away. No more long queues or last-minute confusion
-                        — plan, book, and board with complete ease. Your journey,
-                        simplified.
-                    </p>
-                </div>
-            </div>
+            @foreach ($journeys as $item)
+                <div class="journey__card-wrapper">
 
-            <div class="journey__card">
-                <div class="journey__card__bg">
-                    <span><i class="ri-landscape-fill"></i></span>
-                    <h4>Tailored Itineraries</h4>
-                </div>
-                <div class="journey__card__content">
-                    <span><i class="ri-landscape-fill"></i></span>
-                    <h4>Customized Plans Just for You</h4>
-                    <p>
-                        Everyone travels differently — that’s why we create plans just for
-                        you. From preferred timings to budget-friendly options and seat
-                        choices, enjoy a trip designed around your lifestyle.
-                    </p>
-                </div>
-            </div>
 
-            <div class="journey__card">
-                <div class="journey__card__bg">
-                    <span><i class="ri-map-2-line"></i></span>
-                    <h4>Expert Local Insights</h4>
+                    <div id="view-journey-{{ $item->id }}" class="journey__card">
+                        <div class="journey__card__bg">
+                            <span><i class="{{ $item->icon }}"></i></span>
+                            <h4>{{ $item->title }}</h4>
+                        </div>
+                        <div class="journey__card__content">
+                            <span><i class="{{ $item->icon }}"></i></span>
+                            <h5>{{ $item->subtitle }}</h5>
+                            <p>{{ $item->description }}</p>
+
+                            <button style="background-color: rgb(108, 66, 11)" class="btn edit-btn"
+                                onclick="toggle('journey', {{ $item->id }})">Edit</button>
+                        </div>
+                    </div>
+
+
+                    <div id="edit-journey-{{ $item->id }}" class="journey__card edit-form"
+                        style="display:none;">
+                        <form method="POST" action="{{ route('journey.update', $item->id) }}">
+                            @csrf
+                            @method('PUT')
+                            <div
+                                style="width: 80%; height: 300px; text-align: center;
+                                border-radius:20px; justify-content: center;align-items: center; background-color:darkgrey ">
+                                <label>Icon:</label>
+                                <input style="width: 300px; height: 30px; border-radius:50px; padding: 10px; "
+                                    type="text" name="icon" value="{{ $item->icon }}"
+                                    placeholder="Enter icon class">
+
+                                <label>Title:</label>
+                                <input style="width: 300px; height: 30px; border-radius:50px; padding: 10px; "
+                                    type="text" name="title" value="{{ $item->title }}"
+                                    placeholder="Enter title">
+                                <label>Subtitle:</label>
+                                <input style="width: 300px; height: 30px; border-radius:50px; padding: 10px; "
+                                    type="text" name="subtitle" value="{{ $item->subtitle }}"
+                                    placeholder="Enter subtitle">
+
+                                <label>Description:</label>
+                                <textarea style="width: 300px; height: 50px; border-radius:50px; padding: 10px; " name="description"
+                                    placeholder="Enter description">{{ $item->description }}</textarea>
+
+                                <div class="btn-group">
+                                    <button type="submit" class="btn save-btn">Save</button>
+                                    <button type="button" class="btn cancel-btn"
+                                        onclick="toggle('journey', {{ $item->id }})">Cancel</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
                 </div>
-                <div class="journey__card__content">
-                    <span><i class="ri-map-2-line"></i></span>
-                    <h4>Insider Tips and Recommendations</h4>
-                    <p>
-                        From the best boarding points to local travel hacks, our insights
-                        are powered by real people who know the roads. It’s local
-                        knowledge, delivered straight to your screen.
-                    </p>
-                </div>
-            </div>
+            @endforeach
         </div>
     </section>
 
     <section class="section__container showcase__container" id="package">
-        <div class="showcase__image">
-            <img src="{{ asset('img/showcase.webp')}}" alt="showcase" />
-        </div>
-        <div class="showcase__content">
-            <h4>Ignite Your Wanderlust with Every Bus Ride</h4>
-            <p>
-                Traveling by bus offers comfort and stunning views on your way to
-                amazing destinations. With spacious seats and air conditioning, you
-                can relax and enjoy the ride, whether you're heading to a vibrant city
-                or a peaceful getaway. It’s the perfect way to travel affordably and
-                conveniently while experiencing the beauty of the journey.
-            </p>
-            <p>
-                Explore the World by Bus with Ease Hop on a bus and experience the joy
-                of travel at your own pace. From comfortable seating to scenic routes,
-                our buses offer the perfect way to explore cities, nature, and
-                everything in between. Whether it's a quick trip or a long adventure,
-                sit back, relax, and enjoy the ride.
-            </p>
-            <div class="showcase__btn">
-                <button class="btn">
-                    BOOK A Bus Now
-                    <span><i class="ri-arrow-right-line"></i></span>
-                </button>
+        @foreach ($showcases as $item)
+            <div id="view-showcase-{{ $item->id }}">
+                <div class="showcase__image">
+                    <img src="{{ asset('img/' . $item->photo) }}">
+                </div>
+                <div class="showcase__content">
+                    <h4>{{ $item->title }}</h4>
+                    <p>{{ $item->description }}</p>
+                    <p>{{ $item->content }}</p>
+                    <div class="showcase__btn">
+                        <button class="btn" onclick="toggle('showcase', {{ $item->id }})">Edit</button>
+                    </div>
+                </div>
             </div>
-        </div>
+
+            <div id="edit-showcase-{{ $item->id }}" style="display:none;">
+                <form method="POST" action="{{ route('showcase.update', $item->id) }}">
+                    @csrf
+                    @method('PUT')
+
+                    <div
+                        style="width: 600px; height: 300px; text-align: center;
+                                border-radius:20px; justify-content: center;align-items: center; background-color:darkgrey ">
+                        <label>Title: </label>
+                        <input style="width: 300px; height: 50px; border-radius:50px; padding: 10px; " name="title"
+                            value="{{ $item->title }}"> <br>
+                        <label>Description: </label>
+                        <input style="width: 300px; height: 50px; border-radius:50px; padding: 10px; "
+                            name="description" value="{{ $item->description }}"> <br>
+                        <label>Content: </label>
+                        <input style="width: 300px; height: 50px; border-radius:50px; padding: 10px; " name="content"
+                            value="{{ $item->content }}"> <br>
+                        <button class="btn">Save</button>
+                    </div>
+
+                </form>
+            </div>
+        @endforeach
     </section>
 
     <section class="section__container banner__container">
-        <div class="banner__card">
-            <h4>10+</h4>
-            <p>Years Experience</p>
-        </div>
-        <div class="banner__card">
-            <h4>12k</h4>
-            <p>Happy Clients</p>
-        </div>
-        <div class="banner__card">
-            <h4>4.8</h4>
-            <p>Overrall Ratings</p>
-        </div>
+        @foreach ($reytings as $item)
+            <div>
+
+                <div id="view-reyting-{{ $item->id }}">
+                    <div class="banner__card">
+                        <h4>{{ $item->title }}</h4>
+                        <p>{{ $item->description }}</p>
+                        <button style="margin-top: 20px;" class="btn "
+                            onclick="toggle('reyting', {{ $item->id }})">Edit</button>
+                    </div>
+                </div>
+
+                <div id="edit-reyting-{{ $item->id }}" style="display:none;">
+                    <form method="POST" action="{{ route('reyting.update', $item->id) }}">
+                        @csrf
+                        @method('PUT')
+
+                        <div
+                            style="width: 80%; height: 200px; text-align: center;
+                                border-radius:20px; justify-content: center;align-items: center; background-color:darkgrey ">
+                            <input style="width: 200px; height: 50px; border-radius:50px; padding: 10px; "
+                                name="title" value="{{ $item->title }}">
+                            <input style="width: 200px; height: 50px; border-radius:50px; padding: 10px; "
+                                name="description" value="{{ $item->description }}"> <br>
+                            <button class="btn">Save</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        @endforeach
+
     </section>
 
     <section class="section__container discover__container">
@@ -209,37 +283,41 @@
             Witness Stunning Landscapes from the Comfort of Your Bus Seat"
         </p>
         <div class="discover__grid">
-            <div class="discover__card">
-                <span><i class="ri-camera-lens-line"></i></span>
-                <h4>Your Road, Your Story</h4>
-                <p>
-                    Experience the freedom of travel with our comfortable and reliable
-                    bus trips. Enjoy stunning views along the way while relaxing in
-                    spacious seats. Whether it's a short trip or a long journey, our
-                    buses ensure a smooth and enjoyable ride.
-                </p>
-            </div>
-            <div class="discover__card">
-                <span><i class="ri-ship-line"></i></span>
-                <h4>Coastal Wonders</h4>
-                <p>
-                    Embark on a journey through the mesmerizing coastal wonders. Enjoy
-                    the serene beauty of pristine beaches, stunning cliffs, and
-                    breathtaking ocean views, all from the comfort of our bus. Let the
-                    coastal breeze guide you to unforgettable destinations.
-                </p>
-            </div>
-            <div class="discover__card">
-                <span><i class="ri-landscape-line"></i></span>
-                <h4>Historic Landmarks</h4>
-                <p>
-                    Explore the charm of historic landmarks on our specially curated bus
-                    tours. Our comfortable buses will take you through iconic sites,
-                    offering insights into their fascinating stories. Sit back, relax,
-                    and immerse yourself in the rich history that each destination
-                    holds.
-                </p>
-            </div>
+            @foreach ($discovers as $item)
+                <div>
+
+                    <div id="view-discover-{{ $item->id }}">
+                        <div class="discover__card">
+                            <span><i class="{{ $item->icon }}"></i></span>
+                            <h4>{{ $item->title }}</h4>
+                            <p>{{ $item->description }}</p>
+                            <button class="btn" onclick="toggle('discover', {{ $item->id }})">Edit</button>
+                        </div>
+                    </div>
+
+                    <div id="edit-discover-{{ $item->id }}" style="display:none;">
+                        <form method="POST" action="{{ route('discover.update', $item->id) }}">
+                            @csrf
+                            @method('PUT')
+
+                            <div
+                                style="width: 80%; height: 200px; text-align: center;
+                                border-radius:20px; justify-content: center;align-items: center; background-color:darkgrey ">
+                                <input style="width: 300px; height: 50px; border-radius:50px; padding: 10px; "
+                                    name="icon" value="{{ $item->icon }}">
+                                <input style="width: 300px; height: 50px; border-radius:50px; padding: 10px; "
+                                    name="title" value="{{ $item->title }}">
+                                <input style="width: 300px; height: 50px; border-radius:50px; padding: 10px; "
+                                    name="description" value="{{ $item->description }}"> <br>
+
+                                <button class="btn">Save</button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            @endforeach
+
         </div>
     </section>
 
@@ -314,8 +392,22 @@
     </footer>
 
     <script src="https://unpkg.com/scrollreveal"></script>
-    <script src="main.js"></script>
+    <script src="{{ asset('main.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script>
+        function toggle(type, id) {
+            let view = document.getElementById(`view-${type}-${id}`);
+            let edit = document.getElementById(`edit-${type}-${id}`);
+
+            if (edit.style.display === 'none' || edit.style.display === '') {
+                edit.style.display = 'block';
+                view.style.display = 'none';
+            } else {
+                edit.style.display = 'none';
+                view.style.display = 'block';
+            }
+        }
+    </script>
 </body>
 
 </html>
